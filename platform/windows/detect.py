@@ -119,15 +119,15 @@ def configure(env):
 		env.Append(LIBS=['winmm','opengl32','dsound','kernel32','ole32','user32','gdi32','wsock32'])
 		
 		env.Append(LIBPATH=[os.getenv("WindowsSdkDir")+"/Lib"])
-                if (os.getenv("DXSDK_DIR")):
-                        DIRECTX_PATH=os.getenv("DXSDK_DIR")
-                else:
-                        DIRECTX_PATH="C:/Program Files/Microsoft DirectX SDK (March 2009)"
+		if (os.getenv("DXSDK_DIR")):
+			DIRECTX_PATH=os.getenv("DXSDK_DIR")
+		else:
+			DIRECTX_PATH="C:/Program Files/Microsoft DirectX SDK (March 2009)"
 
-                if (os.getenv("VCINSTALLDIR")):
-                        VC_PATH=os.getenv("VCINSTALLDIR")
-                else:
-                        VC_PATH=""
+		if (os.getenv("VCINSTALLDIR")):
+			VC_PATH=os.getenv("VCINSTALLDIR")
+		else:
+			VC_PATH=""
 
 		env.Append(CCFLAGS=["/I" + p for p in os.getenv("INCLUDE").split(";")])
 		env.Append(LIBPATH=[p for p in os.getenv("LIB").split(";")])
@@ -193,9 +193,9 @@ def configure(env):
 		#env['CXX'] = "wineg++"
 
 		env.Append(CCFLAGS=['-DWINDOWS_ENABLED','-mwindows'])
-		env.Append(CPPFLAGS=['-DRTAUDIO_ENABLED'])
+		# env.Append(CPPFLAGS=['-DRTAUDIO_ENABLED'])  # Temporarily disabled - requires DirectX SDK headers
 		env.Append(CCFLAGS=['-DGLES2_ENABLED','-DGLES1_ENABLED','-DGLEW_ENABLED'])
-		env.Append(LIBS=['mingw32','opengl32', 'dsound', 'ole32', 'd3d9','winmm','gdi32','wsock32','kernel32'])
+		env.Append(LIBS=['mingw32','opengl32', 'ole32', 'd3d9','winmm','gdi32','wsock32','kernel32'])
 		#'d3dx9d'
 		env.Append(CPPFLAGS=['-DMINGW_ENABLED'])
 		env.Append(LINKFLAGS=['-g'])

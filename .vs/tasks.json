@@ -1,0 +1,75 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Debug (SCons)",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "SCons",
+                "platform=windows",
+                "target=debug",
+                "tools=yes"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$msCompile"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Build Release (SCons)",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "SCons",
+                "platform=windows",
+                "target=release",
+                "tools=yes"
+            ],
+            "group": "build",
+            "problemMatcher": [
+                "$msCompile"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Clean Build (SCons)",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "SCons",
+                "-c",
+                "platform=windows",
+                "target=debug"
+            ],
+            "group": "build",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        }
+    ]
+}
+
+
+
+
+
+
+
+
+

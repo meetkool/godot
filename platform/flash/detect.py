@@ -10,9 +10,8 @@ def get_name():
 
 def can_build():
 
-	#import os
-	print(os.environ)
-	if (not os.environ.has_key("FLASCC_ROOT")):
+	import os
+	if ("FLASCC_ROOT" not in os.environ):
 		return False
 	return True
 

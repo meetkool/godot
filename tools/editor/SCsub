@@ -13,16 +13,16 @@ def make_doc_header(target,source,env):
 	buf = zlib.compress(buf)
 
 
-	g.write("/* THIS FILE IS GENERATED DO NOT EDIT */\n")
-	g.write("#ifndef _DOC_DATA_RAW_H\n")
-	g.write("#define _DOC_DATA_RAW_H\n")
-	g.write("static const int _doc_data_compressed_size="+str(len(buf))+";\n")
-	g.write("static const int _doc_data_uncompressed_size="+str(decomp_size)+";\n")
-	g.write("static const unsigned char _doc_data_compressed[]={\n")
+	g.write(("/* THIS FILE IS GENERATED DO NOT EDIT */\n").encode())
+	g.write(("#ifndef _DOC_DATA_RAW_H\n").encode())
+	g.write(("#define _DOC_DATA_RAW_H\n").encode())
+	g.write(("static const int _doc_data_compressed_size="+str(len(buf))+";\n").encode())
+	g.write(("static const int _doc_data_uncompressed_size="+str(decomp_size)+";\n").encode())
+	g.write(("static const unsigned char _doc_data_compressed[]={\n").encode())
 	for i in range(len(buf)):
-		g.write(str(ord(buf[i]))+",\n")
-	g.write("};\n")
-	g.write("#endif")
+		g.write((str(buf[i])+",\n").encode())
+	g.write(("};\n").encode())
+	g.write(("#endif").encode())
 
 
 
@@ -39,7 +39,7 @@ if (env["tools"]=="yes"):
 		reg_exporters+='\tregister_'+e+'_exporter();\n'
 		reg_exporters_inc+='#include "platform/'+e+'/export/export.h"\n'
 	reg_exporters+='}\n'
-	f = open("register_exporters.cpp","wb")
+	f = open("register_exporters.cpp","w")
 	f.write(reg_exporters_inc)
 	f.write(reg_exporters)
 	f.close()

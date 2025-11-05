@@ -1547,7 +1547,7 @@ Error OS_Windows::kill(const ProcessID& p_pid) {
 
 Error OS_Windows::set_cwd(const String& p_cwd) {
 
-	if (_wchdir(p_cwd.c_str())!=0)
+	if (SetCurrentDirectoryW(p_cwd.c_str())==0)
 		return ERR_CANT_OPEN;
 
 	return OK;

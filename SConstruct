@@ -58,7 +58,7 @@ for x in glob.glob("platform/*"):
 module_list=methods.detect_modules()
 
 
-print "Detected Platforms: "+str(platform_list)
+print("Detected Platforms: "+str(platform_list))
 print("Detected Modules: "+str(module_list))
 
 methods.save_active_platforms(active_platforms,active_platform_ids)
@@ -69,7 +69,7 @@ if (os.name=="posix"):
 	pass
 elif (os.name=="nt"):
     if (os.getenv("VSINSTALLDIR")==None):
-	custom_tools=['mingw']
+        custom_tools=['mingw']
 
 env_base=Environment(tools=custom_tools,ENV = {'PATH' : os.environ['PATH']});
 #env_base=Environment(tools=custom_tools);
@@ -182,28 +182,28 @@ for p in platform_list:
 	CCFLAGS = env.get('CCFLAGS', '')
 	env['CCFLAGS'] = ''
 
-	env.Append(CCFLAGS=string.split(str(CCFLAGS)))
+	env.Append(CCFLAGS=str(CCFLAGS).split())
 
 	CFLAGS = env.get('CFLAGS', '')
 	env['CFLAGS'] = ''
 
-	env.Append(CFLAGS=string.split(str(CFLAGS)))
+	env.Append(CFLAGS=str(CFLAGS).split())
 
 	LINKFLAGS = env.get('LINKFLAGS', '')
 	env['LINKFLAGS'] = ''
 
-	env.Append(LINKFLAGS=string.split(str(LINKFLAGS)))
+	env.Append(LINKFLAGS=str(LINKFLAGS).split())
 
 	detect.configure(env)
 	env['platform'] = p
-        if not env.has_key('platform_libsuffix'):
-                env['platform_libsuffix'] = env['LIBSUFFIX']
+	if 'platform_libsuffix' not in env:
+		env['platform_libsuffix'] = env['LIBSUFFIX']
 	sys.path.remove("./platform/"+p)
 	sys.modules.pop('detect')
 
 	flag_list = platform_flags[p]
 	for f in flag_list:
-                env[f[0]] = f[1]
+		env[f[0]] = f[1]
 
 	env.module_list=[]
 
